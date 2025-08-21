@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header Responsif Trial</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {font-family: Arial, sans-serif;}
+
+    /* Header */
+    header {
+      background: #add8e6; /* Biru muda */
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      padding: 8px;
+      display: block;
+    }
+
+    /* Submenu */
+    nav ul li ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      display: none;
+      min-width: 150px;
+      border: 1px solid #ccc;
+    }
+
+    nav ul li ul li {
+      width: 100%;
+    }
+
+    nav ul li:hover ul {
+      display: block;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* Responsif HP */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #f0f0f0;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+      }
+
+      nav ul li ul {
+        position: static;
+        border: none;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" id="logo">🎂 Cavallery</div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+  <nav>
+    <ul id="menu">
+      <li><a href="#">HOME</a></li>
+      <li>
+        <a href="#">ABOUT ERINE</a>
+        <ul>
+          <li><a href="#">Profil</a></li>
+          <li><a href="#">Fakta Menarik</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">ERINE'S SCHEDULE</a>
+        <ul>
+          <li><a href="#">Jadwal Harian</a></li>
+          <li><a href="#">Event Spesial</a></li>
+        </ul>
+      </li>
+      <li><a href="#">MERCHANDISE</a></li>
+      <li>
+        <a href="#">PROJECTERINE</a>
+        <ul>
+          <li><a href="#">#ERINE IN ETHERLAND</a></li>
+          <li><a href="#">ERINE SSK 2024</a></li>
+          <li><a href="#">#CATERINE17TH</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">CORNERINE</a>
+        <ul>
+          <li><a href="#">Fans Art</a></li>
+          <li><a href="#">Fans Story</a></li>
+        </ul>
+      </li>
+      <li><a href="#">OUR LINKS</a></li>
+      <li>
+        <a href="#">ABOUT US</a>
+        <ul>
+          <li><a href="#">Tim Kami</a></li>
+          <li><a href="#">Kontak</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const menu = document.getElementById('menu');
+  const logo = document.getElementById('logo');
+
+  function toggleMenu() {
+    menu.classList.toggle('show');
+  }
+
+  function checkScreenSize() {
+    if (window.innerWidth <= 768) {
+      logo.innerHTML = "🎈 Cavallery";
+    } else {
+      logo.innerHTML = "🎂 Cavallery";
+    }
+  }
+
+  window.addEventListener('resize', checkScreenSize);
+  window.addEventListener('load', checkScreenSize);
+</script>
+
+</body>
+</html>
